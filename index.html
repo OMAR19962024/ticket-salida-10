@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Salida - Parking Renzo C9</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', monospace; }
+        body { background: #f5f5f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
+        .ticket { width: 150px; background: white; padding: 10px; border: 1px solid #ddd; }
+        .header { text-align: center; border-bottom: 1px dashed #333; padding-bottom: 5px; margin-bottom: 8px; }
+        .nombre { font-size: 8px; font-weight: bold; }
+        .titulo { font-size: 8px; margin: 3px 0; }
+        .info { margin-bottom: 8px; font-size: 7px; }
+        .fila { display: flex; justify-content: space-between; margin-bottom: 2px; }
+        .etiqueta { font-weight: bold; }
+        .footer { text-align: center; font-size: 9px; margin-top: 8px; border-top: 1px dashed #333; padding-top: 5px; }
+        .boton { width: 100%; padding: 6px; background: #4CAF50; color: white; border: none; margin-top: 7px; font-size: 8px; cursor: pointer; }
+        @media print { body { background: white; padding: 0; } .ticket { border: none; box-shadow: none; } .boton { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="ticket">
+        <div class="header">
+            <div class="nombre">Parking Renzo C9</div>
+            <div class="titulo">TICKET DE SALIDA</div>
+        </div>
+        <div class="info">
+            <div class="fila"><span class="etiqueta">Entrada:</span> <span id="entrada">--/--/---- --:--</span></div>
+            <div class="fila"><span class="etiqueta">Salida:</span> <span id="salida">--/--/---- --:--</span></div>
+            <div class="fila"><span class="etiqueta">Tiempo:</span> <span id="tiempo">--:--</span></div>
+            <div class="fila"><span class="etiqueta">Placa:</span> <span id="placa">------</span></div>
+            <div class="fila"><span class="etiqueta">Tarifa:</span> <span id="tarifa">Bs --.--</span></div>
+            <div class="fila"><span class="etiqueta">Total:</span> <span id="total" style="font-weight:bold">Bs --.--</span></div>
+        </div>
+        <div class="footer">
+            <p>¡Gracias por su visita!</p>
+        </div>
+        <button class="boton" onclick="window.print()">Imprimir Ticket</button>
+    </div>
+
+    <script>
+        // Obtener parámetros de la URL
+        const params = new URLSearchParams(window.location.search);
+        
+        // Actualizar datos del ticket
+        document.getElementById('entrada').textContent = params.get('entrada') || '--/--/---- --:--';
+        document.getElementById('salida').textContent = params.get('salida') || '--/--/---- --:--';
+        document.getElementById('tiempo').textContent = params.get('tiempo') || '--:--';
+        document.getElementById('placa').textContent = params.get('placa') || '------';
+        document.getElementById('tarifa').textContent = params.get('tarifa') ? 'Bs ' + params.get('tarifa') : 'Bs --.--';
+        document.getElementById('total').textContent = params.get('total') ? 'Bs ' + params.get('total') : 'Bs --.--';
+        
+        // Imprimir automáticamente si se solicita
+        if (params.get('imprimir') === 'si') {
+            window.print();
+        }
+    </script>
+</body>
+</html>
